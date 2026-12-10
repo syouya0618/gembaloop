@@ -1,0 +1,4 @@
+# SHA-256 of the shared Open Factory Link v1 files exactly as received in the implementation kit (2026-12-03).
+# Both repositories keep these files byte-identical. `pnpm check:docs` fails if either one changes.
+1c0cc2f7dc9187a9e972ba3213af8070be2c8fd27851481895e0c15c1228d42b  fixtures.json
+a97fe04ad5590cefaeaa75706771f0374a316dec1dfa937dede52a1738fd3e61  open-factory-link-v1.md

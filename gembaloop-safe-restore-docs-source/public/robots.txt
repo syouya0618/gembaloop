@@ -1,0 +1,3 @@
+# GembaLoop is a self-hosted work tool: nothing here is meant for search engines.
+User-agent: *
+Disallow: /

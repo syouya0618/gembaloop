@@ -1,0 +1,38 @@
+# dependencies / build
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# local data, backups and scratch (may contain real data or secrets)
+data/
+backups/
+.local/
+*.lock
+setup-code.txt
+
+# environment files (keep only the template)
+.env
+.env.*
+!.env.example
+
+# test output
+test-results/
+playwright-report/
+coverage/
+
+# AI assistant / browser-automation state (local only)
+.claude/
+.playwright-mcp/
+.build/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# generated asset (copied from node_modules by postinstall)
+public/vendor/

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="GembaLoop と Inventory Hub OSS の連携を、架空データで試せるインタラクティブデモ。">
+<title>GembaLoop × Inventory Hub OSS | 連携デモ</title>
+<link rel="stylesheet" href="./assets/paired-demo.css">
+<script src="./assets/paired-demo.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="bar"><a class="brand" href="./"><span class="brand-icon" aria-hidden="true">⌁</span> 現場をつなぐ <span class="en">/ OSS デモ</span></a><span class="badge">架空データ · ログイン不要</span></header>
+<main id="main">
+<section class="hero" aria-labelledby="hero-title">
+<div><p class="eyebrow">OPEN SOURCE / 連携デモ</p>
+<h1 id="hero-title">現場と棚卸しを、<br>ひとつの流れに。</h1>
+<p class="lead">GembaLoopで進捗を追い、Inventory Hub OSSで実数を数える。連携先への読取を、架空の棚卸し1件で両方向から試せます。</p>
+<a class="cta" href="#play">デモを試す <span aria-hidden="true">↓</span></a></div>
+<img class="hero-art" src="./assets/paired-flow.svg" width="640" height="360" alt="現場のGembaLoopと棚卸しのInventory Hubが双方向につながる模式図">
+</section>
+<section id="play" class="demo" aria-labelledby="play-title">
+<div class="section-head"><div><p class="eyebrow">01 / TRY THE FLOW</p><h2 id="play-title">どちらから始める？</h2></div><button id="reset" type="button" class="quiet">最初に戻す</button></div>
+<p class="desc">方向を選んで、下の手順を進めてください。実アプリの接続・ログイン・送信は行いません。</p>
+<div class="actions" role="group" aria-label="連携の方向"><button id="forward" type="button" aria-pressed="true">GembaLoop → 棚卸し結果を照会</button><button id="reverse" type="button" aria-pressed="false">Inventory Hub → 関連作業を照会</button></div>
+<div class="panels">
+<article class="card gl" aria-label="GembaLoopの状態"><p class="eyebrow">01 / 現場</p><h3>GembaLoop</h3><dl><div><dt>対象</dt><dd>資材棚 A-01</dd></div><div><dt>状態</dt><dd id="gl-state">棚卸し作業あり</dd></div><div><dt>棚卸しの結果</dt><dd id="gl-count">未照会</dd></div></dl></article>
+<article class="card ih" aria-label="Inventory Hubの状態"><p class="eyebrow">02 / 棚卸し</p><h3>Inventory Hub OSS</h3><dl><div><dt>対象</dt><dd>デモ部品 P-012</dd></div><div><dt>状態</dt><dd id="ih-state">計数前</dd></div><div><dt>棚卸し数量</dt><dd id="ih-count">未入力</dd></div><div id="shared-row" hidden><dt>共有作業</dt><dd id="shared-task"></dd></div></dl></article>
+</div>
+<div class="play-controls"><div id="feedback" role="status" aria-atomic="true"><strong id="step">手順 1 / 3</strong><p id="hint">現場の棚卸し作業から連携先の結果を照会します。</p></div><button id="next" type="button" class="cta" disabled>未入力の結果を確認</button></div>
+<noscript><p>操作にはJavaScriptが必要です。個別の手順は下に記載しています。</p></noscript>
+</section>
+<section class="notes" aria-labelledby="notes-title"><p class="eyebrow">02 / WHAT TO LOOK FOR</p><h2 id="notes-title">現場で役立つポイント</h2><div class="panels"><article class="card"><h3>GembaLoopから始める</h3><p>現場側で関連セッションの棚卸し結果を確認します。実際に数えた「0 個」と、まだ数えていない「未入力」を区別します。</p></article><article class="card"><h3>Inventory Hubから始める</h3><p>棚卸し側で関連する現場作業を確認します。照会で相手側のデータは変更しません。</p></article></div></section>
+<section class="notes app-gallery" aria-labelledby="gallery-title">
+<p class="eyebrow">03 / REAL APPLICATION SCREENS</p>
+<h2 id="gallery-title">本体の画面を見る</h2>
+<p>下は合成データで撮影したアプリ本体の画面です。上の操作デモとは別です。</p>
+<div class="panels">
+<figure class="card"><a href="./assets/screens/gl-desktop-dashboard.png"><img src="./assets/screens/gl-desktop-dashboard.png" width="1440" height="962" loading="lazy" alt="GembaLoopのホーム：今日の作業と点検の進捗"></a><figcaption>GembaLoop · <a href="./assets/screens/gl-tablet-kaizen.png">タブレット幅の改善ボード</a></figcaption></figure>
+<figure class="card"><a href="./assets/screens/ih-desktop-dashboard.png"><img src="./assets/screens/ih-desktop-dashboard.png" width="1440" height="1060" loading="lazy" alt="Inventory Hubのホーム：架空の棚卸し回と入力進捗"></a><figcaption>Inventory Hub OSS · <a href="./assets/screens/ih-tablet-count.png">タブレット幅の棚卸し入力</a></figcaption></figure>
+</div></section>
+</main>
+<footer><div><strong>GembaLoop × Inventory Hub OSS</strong><p>このページは連携の流れを再現したデモです。実画面ではなく、保存や外部送信は行いません。</p></div><p><a href="https://github.com/syouya0618/gembaloop/blob/main/README.ja.md">ソース・導入ガイド</a> · <a href="https://syouya0618.github.io/inventory-hub-oss/demo/">棚卸しアプリのデモ</a></p></footer>
+</body></html>

@@ -1,0 +1,51 @@
+# GembaLoop — self-hosted stack: app + PostgreSQL + persistent volumes. No paid service, no cloud, no external AI.
+# 1) cp docker/env.example .env   and fill in the three secrets (see comments there)
+# 2) docker compose up -d --build
+# 3) docker compose logs app | grep "setup code"   → open http://localhost:3000/setup
+#
+# The app port is published on loopback only. For other devices on the LAN put a TLS reverse proxy
+# (Caddy, nginx, a NAS reverse proxy, …) in front and set GL_PUBLIC_ORIGIN to its https URL.
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: gemba_owner
+      POSTGRES_PASSWORD: ${GL_DB_OWNER_PASSWORD:?set GL_DB_OWNER_PASSWORD in .env}
+      POSTGRES_DB: gemba
+      GL_DB_APP_PASSWORD: ${GL_DB_APP_PASSWORD:?set GL_DB_APP_PASSWORD in .env}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./docker/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U gemba_owner -d gemba']
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      # Requests run as the restricted role (no DDL, row-level security enforced).
+      DATABASE_URL: postgres://gemba_app:${GL_DB_APP_PASSWORD}@db:5432/gemba
+      # Owner connection: used only for migrations at start-up and for restore.
+      MIGRATION_DATABASE_URL: postgres://gemba_owner:${GL_DB_OWNER_PASSWORD}@db:5432/gemba
+      GL_SECRET_KEY: ${GL_SECRET_KEY:?set GL_SECRET_KEY in .env}
+      GL_PUBLIC_ORIGIN: ${GL_PUBLIC_ORIGIN:-http://localhost:3000}
+      GL_TRUST_PROXY: ${GL_TRUST_PROXY:-0}
+      GL_INTEGRATION_ORIGINS: ${GL_INTEGRATION_ORIGINS:-}
+      GL_INTEGRATION_PRIVATE_HOSTS: ${GL_INTEGRATION_PRIVATE_HOSTS:-}
+      GL_SETUP_CODE: ${GL_SETUP_CODE:-}
+    volumes:
+      - app-data:/data
+    ports:
+      - '127.0.0.1:${GL_PORT:-3000}:3000'
+
+volumes:
+  db-data:
+  app-data:

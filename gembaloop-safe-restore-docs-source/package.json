@@ -1,0 +1,69 @@
+{
+  "name": "gemba-loop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "GembaLoop (working title) — open-source 5S / daily work / inspection / corrective action / kaizen loop for small factories, warehouses, shops and workshops.",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@10.33.2",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "prepare:pglite": "node scripts/copy-pglite-assets.mjs",
+    "postinstall": "node scripts/copy-pglite-assets.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:postgres:local": "node scripts/test-postgres-local.mjs",
+    "test:e2e": "playwright test --project=flows",
+    "test:visual": "playwright test --project=visual",
+    "db:migrate": "tsx scripts/migrate.ts",
+    "check:secrets": "node scripts/check-secrets.mjs",
+    "check:docs": "node scripts/check-docs.mjs",
+    "check:licenses": "node scripts/check-licenses.mjs",
+    "openapi": "GL_WRITE_GENERATED=1 vitest run tests/unit/generated.test.ts",
+    "icons": "node scripts/gen-icons.mjs",
+    "manifest": "node scripts/public-manifest.mjs",
+    "smoke:compose": "sh scripts/smoke-compose.sh",
+    "verify": "pnpm typecheck && pnpm lint && pnpm test && pnpm check:secrets && pnpm check:docs && pnpm check:licenses && pnpm build"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.6.1",
+    "lucide-react": "1.88.0",
+    "next": "16.5.0",
+    "pg": "8.23.1",
+    "qrcode": "1.5.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sharp": "0.35.6",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "@playwright/test": "1.65.2",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "26.6.11",
+    "@types/pg": "8.23.1",
+    "@types/qrcode": "1.5.6",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.5.0",
+    "postcss": "8.5.34",
+    "tailwindcss": "4.3.5",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "sharp",
+      "esbuild"
+    ]
+  }
+}

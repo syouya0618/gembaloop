@@ -1,0 +1,25 @@
+name: Pull request checks
+
+# Runs again when the description is edited, so ticking the Demo box is enough to clear the check.
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions:
+  contents: read
+
+jobs:
+  demo-section:
+    name: Demo section of the pull request description
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      # The description is passed as data through the environment, never written into the command itself.
+      - name: Check that the demo was updated or a reason is given
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: node scripts/check-pr-body.ts

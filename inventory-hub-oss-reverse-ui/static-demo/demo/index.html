@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ja" data-theme="system">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content="Inventory Hub demo: fictional data, runs entirely in your browser." />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1018" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f1f5f8" />
+    <title>Inventory Hub</title>
+    <link rel="license" href="%BASE_URL%THIRD_PARTY_BARCODE_NOTICES.txt" />
+    <link rel="icon" type="image/svg+xml" href="../../public/icons/icon.svg" />
+  </head>
+  <body>
+    <noscript>このデモには JavaScript が必要です。 / This demo needs JavaScript.</noscript>
+    <div id="root" style="display: contents"></div>
+    <footer style="padding: 0.75rem; text-align: center">
+      <a href="%BASE_URL%THIRD_PARTY_BARCODE_NOTICES.txt">バーコード読み取りのライセンス / Barcode reader licenses</a>
+    </footer>
+    <script type="module" src="../main.tsx"></script>
+  </body>
+</html>

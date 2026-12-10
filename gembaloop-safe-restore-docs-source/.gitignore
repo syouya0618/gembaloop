@@ -1,0 +1,35 @@
+node_modules/
+.pnpm-store/
+.next/
+out/
+dist/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# runtime data (uploads, local databases, backups)
+/data/
+/.data/
+/backups/
+
+# generated at install time from @electric-sql/pglite
+/public/pglite/
+
+# env / secrets (the tracked template is docker/env.example)
+.env
+.env.*
+
+# test output
+/test-results/
+/playwright-report/
+/.playwright/
+/.playwright-mcp/
+/.build/
+
+# local-only material that must never be published (e.g. the undistributed design concept image)
+/.private/
+
+# agent / editor local state
+.claude/
+.agent-state/
+.DS_Store

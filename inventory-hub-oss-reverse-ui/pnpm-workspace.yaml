@@ -1,0 +1,5 @@
+packages:
+  - "."
+
+# pnpm 10 blocks dependency build scripts by default. Only allow what is needed.
+onlyBuiltDependencies: []

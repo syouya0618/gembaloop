@@ -1,0 +1,34 @@
+Inventory Hub OSS Edition — standalone demo barcode reader notices
+==================================================================
+
+Scope: the browser barcode-reader package and WebAssembly included
+in this build. This is not the entire application dependency inventory.
+
+1. barcode-detector 3.2.5 — MIT
+   The LICENSE file from the registry package is reproduced unchanged:
+   licenses/barcode-detector-3.2.5-MIT.txt
+   https://www.npmjs.com/package/barcode-detector/v/3.2.5
+
+2. zxing-wasm 3.1.8 — MIT for zxing-wasm code; Apache-2.0 for the
+   upstream C++ binding and ZXing-C++.
+   Wrapper revision: dda443157c31f7bac615a7087250924b715b6f06.
+   The package LICENSE file and C++ binding license are reproduced:
+   licenses/zxing-wasm-3.1.8-MIT.txt
+   licenses/zxing-wasm-3.1.8-cpp-Apache-2.0.txt
+   https://github.com/Sec-ant/zxing-wasm/tree/dda443157c31f7bac615a7087250924b715b6f06
+   https://github.com/Sec-ant/zxing-wasm/blob/dda443157c31f7bac615a7087250924b715b6f06/src/cpp/LICENSE
+
+3. ZXing-C++ source revision f66b8ab4909e2ce33a1dc68add372e8d2ef99007 — Apache-2.0
+   The upstream LICENSE file is reproduced unchanged:
+   licenses/zxing-cpp-f66b8ab-Apache-2.0.txt
+   https://github.com/zxing-cpp/zxing-cpp/tree/f66b8ab4909e2ce33a1dc68add372e8d2ef99007
+   https://github.com/zxing-cpp/zxing-cpp/blob/f66b8ab4909e2ce33a1dc68add372e8d2ef99007/LICENSE
+
+This build includes the unmodified reader-only WebAssembly from the
+zxing-wasm registry package:
+   vendor/zxing/zxing_reader.wasm
+   SHA-256: 8451d7fe72f3d8e9ced56c7b6805e8bab88a0c218bfcd25c47c0a999e8188f3d
+
+This standalone build copies the reader, not the full or writer
+binaries. In the pinned build sources the READER target disables
+ZXing writers, and ZXing-C++ enables Zint only for its new writer.
