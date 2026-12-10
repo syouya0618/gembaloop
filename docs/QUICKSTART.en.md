@@ -22,6 +22,8 @@ Use a machine with Docker and Compose, a terminal, and a current browser. First-
 ## Pairing, stopping, and recovery
 
 - Keep the app and database ports private. Use a trusted HTTPS reverse proxy for other devices. Do not reuse credentials.
-- Follow the [read-only pairing guide](../gembaloop-safe-restore-docs-source/docs/integration/inventory-hub.md). Both apps also work independently.
+- **For a reverse proxy running on the same host**, point the GembaLoop HTTPS hostname to `127.0.0.1:3000` and a separate Inventory Hub HTTPS hostname to `127.0.0.1:4000`. The Caddy example in the Inventory Hub component guide uses `3000` for standalone installations; change its upstream to `4000` for this paired setup. A proxy running in its own container should use the app service names on a dedicated Docker network, not the proxy container's loopback address.
+- First visit both HTTPS hostnames and confirm that each opens the correct app's sign-in or setup page. Running both apps does not pair them automatically. To connect them, follow the [read-only pairing guide for named HTTPS origins](../gembaloop-safe-restore-docs-source/docs/integration/inventory-hub.md), then confirm both read directions with fictional data.
+- References to push-triggered CI in the component guides are historical upstream instructions. The companion release does not run that CI, and the preserved `.reference` files are not executed. See the [verification record](VERIFICATION.md) for evidence from this paired release.
 - Run `docker compose stop` and `docker compose start` in the appropriate app directory to pause and resume. Do not use `docker compose down -v` just to stop an app: it deletes volumes.
 - Before going live, rehearse restoration into a separate instance: [GembaLoop](../gembaloop-safe-restore-docs-source/docs/operations/backup-restore.md) · [Inventory Hub](../inventory-hub-oss-reverse-ui/docs/deployment/backup-restore.md).

@@ -32,6 +32,8 @@ openssl rand -hex 32
 ## 併用・停止・復旧
 
 - ホスト以外からはHTTPSリバースプロキシを使い、アプリやDBのポートを直接公開しません。両アプリで名前と認証情報を使い回さないでください。
-- [連携手順](../gembaloop-safe-restore-docs-source/docs/integration/inventory-hub.ja.md)で正逆を設定し、共有結果を確認します。連携は任意です。
+- **同じホストのHTTPSリバースプロキシで併用する場合**：GembaLoop用のホスト名は `127.0.0.1:3000`、Inventory Hub用の別のホスト名は `127.0.0.1:4000` に転送します。Inventory Hubの個別導入ガイドにあるCaddy例の `3000` は単独用です。併用ではその転送先を `4000` に変えます。プロキシ自体を別コンテナで動かす場合は、そのコンテナのループバックではなく、専用Dockerネットワーク上の各サービスを転送先にします。
+- まず両方のHTTPS名で、意図したアプリのログインまたは初期設定画面が開くことを確認します。両方起動しただけでは連携されません。連携する場合は [ホスト名付きHTTPSでの連携手順](../gembaloop-safe-restore-docs-source/docs/integration/inventory-hub.ja.md) に沿って設定し、架空データを使って正逆の読み取りを確認します。
+- コンポーネント文書にあるpush時のCIは元リポジトリの記録です。この配布版には同じCIはなく、同梱の `.reference` は実行されません。ペア版で確認した範囲は [検証記録](VERIFICATION.md) を参照してください。
 - 一時停止は該当アプリのフォルダで `docker compose stop`。再開は `docker compose start`。停止目的で `docker compose down -v` は使わないでください（データが消えます）。
 - 本番投入前に復元先を分け、[GembaLoop](../gembaloop-safe-restore-docs-source/docs/operations/backup-restore.ja.md)と[Inventory Hub](../inventory-hub-oss-reverse-ui/docs/deployment/backup-restore.md)それぞれの手順で、復元できることを確認します。
